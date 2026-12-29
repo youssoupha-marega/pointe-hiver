@@ -10,6 +10,12 @@ La première ouverture peut prendre quelques secondes : le petit serveur se rév
 
 > Projet indépendant, sans lien avec Hydro-Québec. Seul son avis officiel compte.
 
+## Le problème et la solution
+
+- **Le problème :** Quand il fait très froid, la demande d'électricité grimpe dans tout le Québec. Le savoir la veille aide à choisir quand lancer ses gros appareils.
+- **La solution :** Le site annonce le niveau prévu pour demain et après-demain, puis montre ses erreurs.
+- **Le résultat :** Sur quatre hivers, le modèle complet a repéré 50 des 72 jours de forte demande, avec 20 fausses alertes.
+
 ## Ce qu'on peut vérifier
 
 - **Un [journal public](journal/previsions.csv).** Chaque matin d'hiver, la prévision est écrite avant la journée. La vraie demande est ajoutée après.
