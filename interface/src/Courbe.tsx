@@ -5,7 +5,7 @@ export type Point = { date: string; prevu: number; reel: number };
 
 const L = 760;
 const H = 300;
-const MARGE = { haut: 14, droite: 12, bas: 30, gauche: 58 };
+const MARGE = { haut: 14, droite: 12, bas: 30, gauche: 76 };
 
 /** Demande prévue et réelle, jour par jour, avec la limite du niveau élevé. */
 export function Courbe({ points, seuil }: { points: Point[]; seuil: number }) {

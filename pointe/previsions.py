@@ -43,10 +43,11 @@ def raison(x: pd.Series) -> str:
         else "Temps doux"
     )
     if x["conge"]:
-        jour = "jour de congé"
+        jour = "congé de Pâques" if x.name.month in (3, 4) else "période des fêtes"
     else:
         jour = "fin de semaine" if x.name.dayofweek >= 5 else "jour de semaine"
-    return f"{froid} ({round(t)} °C en moyenne), {jour}"
+    degres = str(round(t)).replace("-", "−")
+    return f"{froid} ({degres} °C en moyenne), {jour}"
 
 
 def estimer(x: pd.Series, methode: str, horizon: int) -> dict:

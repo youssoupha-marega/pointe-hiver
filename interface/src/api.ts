@@ -90,6 +90,8 @@ export function useApi<T>(adresse: string): Etat<T> {
 
 const nombre = new Intl.NumberFormat("fr-CA");
 export const mw = (v: number) => `${nombre.format(Math.round(v / 100) * 100)} MW`;
+export const mwExact = (v: number) => `${nombre.format(v)} MW`;
+export const degres = (v: number) => `${String(Math.round(v)).replace("-", "−")} °C`;
 
 export const dateLongue = (iso: string) =>
   new Date(`${iso}T12:00`).toLocaleDateString("fr-CA", { weekday: "long", day: "numeric", month: "long" });

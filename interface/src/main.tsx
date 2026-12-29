@@ -8,7 +8,7 @@ import "./style.css";
 const PAGES = {
   "#/": ["Prévision", Accueil],
   "#/preuves": ["Peut-on s'y fier ?", Preuves],
-  "#/methode": ["Comment ça marche", Methode],
+  "#/methode": ["Méthode", Methode],
 } as const;
 
 function Application() {

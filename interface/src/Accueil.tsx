@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { dateLongue, mw, NOMS, useApi, type Estimation, type Niveau, type Prevision, type Previsions } from "./api";
+import { dateLongue, degres, mw, NOMS, useApi, type Estimation, type Niveau, type Prevision, type Previsions } from "./api";
 
 export const SENS: Record<Niveau, string> = {
   faible: "Demande habituelle pour l'hiver.",
@@ -87,7 +87,7 @@ function Simulateur() {
     <section className="simulateur">
       <div>
         <p className="etiquette">Simulation</p>
-        <h2>Et s'il faisait {temperature} °C ?</h2>
+        <h2>Et s'il faisait {degres(temperature)} ?</h2>
         <label>
           Température moyenne de la journée
           <input type="range" min={-30} max={10} value={temperature} onChange={(e) => setTemperature(+e.target.value)} />
