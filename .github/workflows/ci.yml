@@ -70,8 +70,5 @@ jobs:
           docker push "registry.heroku.com/$APP/web"
       - name: Mettre en ligne
         run: |
-          image=$(docker inspect "registry.heroku.com/$APP/web" --format '{{.Id}}')
-          curl --fail --silent --show-error --output /dev/null -X PATCH "https://api.heroku.com/apps/$APP/formation" \
-            -H "Authorization: Bearer $HEROKU_API_KEY" -H "Content-Type: application/json" \
-            -H "Accept: application/vnd.heroku+json; version=3.docker-releases" \
-            -d "{\"updates\":[{\"type\":\"web\",\"quantity\":1,\"size\":\"eco\",\"docker_image\":\"$image\"}]}"
+          curl --fail --silent https://cli-assets.heroku.com/install.sh | sh
+          heroku container:release web -a "$APP"
