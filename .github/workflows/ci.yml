@@ -59,16 +59,19 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: heroku
     env:
-      HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
       APP: ${{ vars.HEROKU_APP_NAME }}
     steps:
       - uses: actions/checkout@v5
-      - name: Construire et envoyer l'image
+      - run: docker build --provenance=false -t "registry.heroku.com/$APP/web" .
+      - run: npm install --global heroku@10
+      # La clé n'est donnée qu'aux deux étapes qui en ont besoin.
+      - name: Envoyer l'image
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
         run: |
           echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin registry.heroku.com
-          docker build --provenance=false -t "registry.heroku.com/$APP/web" .
           docker push "registry.heroku.com/$APP/web"
       - name: Mettre en ligne
-        run: |
-          curl --fail --silent https://cli-assets.heroku.com/install.sh | sh
-          heroku container:release web -a "$APP"
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+        run: heroku container:release web -a "$APP"
