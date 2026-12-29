@@ -85,6 +85,7 @@ class LigneJournal(BaseModel):
 class Sante(BaseModel):
     statut: str
     modele_appris_au: date
+    journal_jusqu_au: str | None = Field(description="Dernière prévision écrite au journal")
 
 
 class Memoire:
@@ -229,7 +230,9 @@ def evaluation() -> dict:
 
 @app.get("/api/sante", tags=["Service"], summary="État du service")
 def sante() -> Sante:
-    return Sante(statut="ok", modele_appris_au=modele()["appris_au"])
+    lignes = journal_memoire.lire()
+    dernier = max((ligne["emise_le"] for ligne in lignes), default=None)
+    return Sante(statut="ok", modele_appris_au=modele()["appris_au"], journal_jusqu_au=dernier)
 
 
 for chemin, dossier in (("/guide", RACINE / "site"), ("/", RACINE / "interface" / "dist")):

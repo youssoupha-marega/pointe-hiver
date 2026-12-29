@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+      - run: mkdocs build --strict
+
+  interface:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interface
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: interface/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t pointe-hiver .
+      - name: Les pages répondent avec 512 Mo de mémoire
+        run: |
+          docker run -d --name demo --memory 512m -p 8000:8000 pointe-hiver
+          for page in /api/sante / /guide/ /api/docs /api/evaluation; do
+            curl --fail --silent --output /dev/null --retry 15 --retry-delay 2 --retry-all-errors "http://localhost:8000$page"
+            echo "$page répond"
+          done
+          docker stats --no-stream demo
+
+  deploy:
+    needs: [python, interface, docker]
+    if: github.event_name == 'push' && vars.HEROKU_APP_NAME != ''
+    runs-on: ubuntu-latest
+    concurrency: heroku
+    env:
+      HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+      APP: ${{ vars.HEROKU_APP_NAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire et envoyer l'image
+        run: |
+          echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin registry.heroku.com
+          docker build --provenance=false -t "registry.heroku.com/$APP/web" .
+          docker push "registry.heroku.com/$APP/web"
+      - name: Mettre en ligne
+        run: |
+          image=$(docker inspect "registry.heroku.com/$APP/web" --format '{{.Id}}')
+          curl --fail --silent --show-error --output /dev/null -X PATCH "https://api.heroku.com/apps/$APP/formation" \
+            -H "Authorization: Bearer $HEROKU_API_KEY" -H "Content-Type: application/json" \
+            -H "Accept: application/vnd.heroku+json; version=3.docker-releases" \
+            -d "{\"updates\":[{\"type\":\"web\",\"docker_image\":\"$image\"}]}"

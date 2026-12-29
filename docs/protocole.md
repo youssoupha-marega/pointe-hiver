@@ -44,4 +44,8 @@ On garde la règle de référence, sauf si un modèle, pour demain :
 
 Résultat : le Ridge réduit l'erreur de 12 %, mais ne gagne que deux hivers sur quatre. Il ne remplit pas le critère. **La règle de référence reste la méthode officielle.**
 
-Le Ridge devient le challenger. Les deux prévisions sont écrites chaque matin dans un journal public, avant la journée concernée. À la fin de l'hiver 2026-2027, le même critère d'erreur (au moins 5 %, intervalle qui exclut zéro) et le nombre de jours élevés manqués décideront.
+## Contrôle final et hiver 2026-2027
+
+Contrôle final, ouvert une fois (décembre 2025) : la règle a sous-estimé la demande de 2 135 MW en moyenne et n'a vu aucun des 7 jours élevés ; le Ridge en a vu 3, avec une erreur de 1 264 MW. Ce mois ne change pas la décision : la règle reste officielle, sans être présentée comme fiable. Cet hiver, les deux prévisions sont publiées côte à côte.
+
+Du 31 décembre 2026 au 31 mars 2027, les coefficients et les seuils sont figés. Seules comptent les prévisions pour demain émises avant midi. Le Ridge remplace la règle s'il réduit l'erreur d'au moins 5 %, avec un intervalle à 95 % qui exclut zéro, sans manquer plus de jours élevés. Sinon, ou s'il y a moins de 5 jours élevés, le test continue l'hiver suivant.

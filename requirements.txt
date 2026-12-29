@@ -1,0 +1,6 @@
+fastapi==0.170.3
+httpx==0.29.0
+numpy==2.6.0
+pandas==2.3.3
+tzdata==2026.6
+uvicorn==0.58.0

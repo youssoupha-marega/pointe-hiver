@@ -140,7 +140,6 @@ if __name__ == "__main__":
     previsions = pd.concat([prevoir(*donnees, a) for a in HIVERS], ignore_index=True)
     bilan = evaluer(previsions)
     RESULTATS.mkdir(exist_ok=True)
-    previsions.round(0).to_csv(RESULTATS / "previsions.csv", index=False, lineterminator="\n")
     texte = json.dumps(bilan, ensure_ascii=False, indent=1)
     (RESULTATS / "evaluation.json").write_text(texte + "\n", encoding="utf-8")
     tableau = pd.DataFrame(bilan["tableau"])

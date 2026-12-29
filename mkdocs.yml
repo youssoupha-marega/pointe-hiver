@@ -1,0 +1,35 @@
+site_name: Pointe d'hiver, la documentation
+site_url: ""
+use_directory_urls: true
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  language: fr
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+  features: [navigation.sections, content.code.copy]
+extra_css: [style.css]
+plugins: [search]
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Accueil: index.md
+  - Les données: donnees.md
+  - La méthode: methode.md
+  - Le protocole: protocole.md
+  - Les résultats: resultats.md
+  - Utiliser l'API: api.md
+  - Relancer chez soi: relancer.md
