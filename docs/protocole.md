@@ -39,3 +39,9 @@ On garde la règle de référence, sauf si un modèle, pour demain :
 - avec un intervalle à 95 % qui exclut zéro (tirage par blocs d'une semaine) ;
 - gagne au moins trois hivers sur quatre ;
 - ne manque pas plus de jours élevés.
+
+## Suite, ajoutée après le test des quatre hivers
+
+Résultat : le Ridge réduit l'erreur de 12 %, mais ne gagne que deux hivers sur quatre. Il ne remplit pas le critère. **La règle de référence reste la méthode officielle.**
+
+Le Ridge devient le challenger. Les deux prévisions sont écrites chaque matin dans un journal public, avant la journée concernée. À la fin de l'hiver 2026-2027, le même critère d'erreur (au moins 5 %, intervalle qui exclut zéro) et le nombre de jours élevés manqués décideront.
