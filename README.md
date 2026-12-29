@@ -32,6 +32,6 @@ Pour l'installer, suivez [Relancer chez soi](docs/relancer.md).
 
 ## Données et licences
 
-Demande : [Hydro-Québec](https://donnees.hydroquebec.com), CC BY-NC 4.0, usage non commercial. Météo : [Open-Meteo](https://open-meteo.com), CC BY 4.0. Les fichiers de `resultats/` et `journal/` en sont tirés et suivent ces licences. Le code est sous licence MIT.
+Demande : [Hydro-Québec](https://donnees.hydroquebec.com), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr), usage non commercial. Météo : [Open-Meteo](https://open-meteo.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). Les fichiers de `resultats/` et `journal/` en sont tirés et suivent ces licences. Seul le code est sous licence [MIT](LICENSE).
 
 Réalisé par [Youssoupha Marega](https://www.youssouphamarega.com).

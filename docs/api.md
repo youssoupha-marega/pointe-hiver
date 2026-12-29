@@ -11,10 +11,12 @@ Tout s'essaie dans le navigateur : [ouvrir l'API interactive](/api/docs).
 | `GET /api/evaluation` | Tous les résultats, échecs compris |
 | `GET /api/sante` | L'état du service |
 
+Remplacez `localhost:8000` par l'adresse du site.
+
 ```python
 import httpx
 
-jours = httpx.get("https://ADRESSE/api/previsions").json()["jours"]
+jours = httpx.get("http://localhost:8000/api/previsions").json()["jours"]
 for j in jours:
     print(j["date"], j["principale"]["niveau"], j["principale"]["max_mw"], "MW")
 ```

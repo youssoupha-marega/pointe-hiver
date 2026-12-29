@@ -64,6 +64,10 @@ if __name__ == "__main__":
         "jours_appris": len(appris),
         "seuil_moyen": round(float(y.quantile(0.7))),
         "seuil_eleve": round(float(y.quantile(0.9))),
+        "ecart_meteo_c": {
+            e: round(float((x["t_moy"] - observee["t_moy"]).abs().mean()), 2)
+            for e, x in prevue.items()
+        },
         "principale": REFERENCE,
         "comparee": CHALLENGER,
         "methodes": {},

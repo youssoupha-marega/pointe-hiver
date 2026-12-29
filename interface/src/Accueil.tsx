@@ -8,7 +8,8 @@ export const SENS: Record<Niveau, string> = {
 };
 
 const CONSEILS: Record<Niveau, string> = {
-  faible: "Rien à changer.",
+  faible:
+    "Rien à prévoir selon nos calculs. L'outil manque parfois des jours chargés : si vous recevez un avis d'Hydro-Québec, suivez-le.",
   moyen: "Si c'est facile, évitez 6 h à 10 h et 16 h à 20 h pour la lessive ou la recharge.",
   élevé:
     "Prévoyez lessive, lave-vaisselle et recharge hors de 6 h à 10 h et de 16 h à 20 h. Surveillez l'avis officiel, envoyé la veille.",
@@ -132,6 +133,10 @@ export function Accueil() {
               <Carte key={p.date} p={p} seuils={[donnees.seuil_moyen, donnees.seuil_eleve]} />
             ))}
           </div>
+          <p className="note">
+            Nous comparons deux calculs : la règle simple utilise le froid et le jour de la semaine ; le modèle complet ajoute
+            d'autres indices. Le mégawatt (MW) mesure ici la demande de tout le Québec.
+          </p>
           <p className="note">
             Le point est le sommet prévu. La bande est la marge d'erreur : la vraie demande y tombe environ 7 jours sur 10.
             Les deux traits sont les limites des niveaux moyen et élevé.

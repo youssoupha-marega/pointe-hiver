@@ -39,7 +39,7 @@ export function Jeu({ jours }: { jours: JourPasse[] }) {
     <section className="jeu">
       <h2>À vous de deviner</h2>
       <p className="phrase">
-        {dateLongue(j.date)} {j.date.slice(0, 4)}. La veille, on annonçait <strong>{degres(j.temperature)}</strong> en
+        {dateLongue(j.date)} {j.date.slice(0, 4)}. La météo annonçait <strong>{degres(j.temperature)}</strong> en
         moyenne. Quel a été le niveau de la demande ?
       </p>
       <div className="choix" role="group" aria-label="Votre réponse">
@@ -68,11 +68,15 @@ function Bilan({ e }: { e: Evaluation }) {
   const final = e.controle_final[e.principale]["1"];
   return (
     <>
-      <p>Sur quatre hivers, la règle simple puis le modèle complet :</p>
+      <p>Résultats pour le lendemain, sur quatre hivers :</p>
       <div className="chiffres">
-        <div><b>{p.vus} et {c.vus} sur {p.jours_eleves}</b><span>jours élevés vus la veille</span></div>
-        <div><b>{p.fausses_alertes} et {c.fausses_alertes}</b><span>jours annoncés élevés à tort</span></div>
-        <div><b>{p.erreur_mw.toLocaleString("fr-CA")} et {mwExact(c.erreur_mw)}</b><span>d'écart moyen, sur des sommets de 22 000 à 42 000 MW</span></div>
+        {[p, c].map((m) => (
+          <div key={m.methode}>
+            <span>{NOMS[m.methode]}</span>
+            <b>{m.vus} jours élevés sur {m.jours_eleves}</b>
+            <span>vus la veille, et {m.fausses_alertes} annoncés à tort. Écart moyen : {mwExact(m.erreur_mw)}.</span>
+          </div>
+        ))}
       </div>
       <p>
         <strong>L'échec à connaître :</strong> en décembre 2025, un mois gardé de côté jusqu'à la fin,

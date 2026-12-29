@@ -35,8 +35,8 @@ export function Methode() {
       <section>
         <h2>Sources</h2>
         <p>
-          Demande d'électricité : <a href="https://donnees.hydroquebec.com">Hydro-Québec, données ouvertes</a>, CC BY-NC 4.0, usage non commercial.
-          Météo : <a href="https://open-meteo.com">Open-Meteo</a>, CC BY 4.0. Les données ont été résumées par jour.
+          Demande d'électricité : <a href="https://donnees.hydroquebec.com">Hydro-Québec, données ouvertes</a>, <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.fr">CC BY-NC 4.0</a>, usage non commercial.
+          Météo : <a href="https://open-meteo.com">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>. Les données ont été résumées par jour.
         </p>
       </section>
     </>

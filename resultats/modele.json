@@ -4,6 +4,10 @@
  "jours_appris": 849,
  "seuil_moyen": 32540,
  "seuil_eleve": 35314,
+ "ecart_meteo_c": {
+  "1": 1.31,
+  "2": 1.53
+ },
  "principale": "degres_jours_et_jour",
  "comparee": "ridge",
  "methodes": {

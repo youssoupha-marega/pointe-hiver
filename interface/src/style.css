@@ -86,7 +86,7 @@ button[aria-pressed="true"], .suite { background: var(--lien); border-color: var
 button:disabled { cursor: default; }
 .simulateur button { background: transparent; color: inherit; border-color: rgb(255 255 255 / 0.5); }
 .simulateur button[aria-pressed="true"] { background: #ffffff; color: #123a5c; }
-.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-bottom: 24px; }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 24px; }
 .chiffres div { border-top: 4px solid var(--serie-1); padding-top: 12px; }
 .chiffres b { display: block; font-size: 2.1rem; letter-spacing: -0.02em; }
 .chiffres span { color: var(--encre-2); }

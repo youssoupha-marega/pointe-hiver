@@ -2,11 +2,11 @@
 
 | Source | Contenu | Usage | Licence |
 |---|---|---|---|
-| [Hydro-Québec, historique de la demande](https://donnees.hydroquebec.com/explore/dataset/historique-demande-electricite-quebec/) | Demande moyenne par heure, 2019 à 2025 | Apprendre et tester | CC BY-NC 4.0 |
-| [Hydro-Québec, demande récente](https://donnees.hydroquebec.com/explore/dataset/demande-electricite-quebec/) | Demande aux 15 minutes, environ deux jours | Remplir le journal | CC BY-NC 4.0 |
-| [Open-Meteo, météo observée](https://open-meteo.com/en/docs/historical-weather-api) | Température par heure | Apprendre | CC BY 4.0 |
-| [Open-Meteo, anciennes prévisions](https://open-meteo.com/en/docs/previous-runs-api) | Ce que la météo annonçait 2 et 3 jours avant | Tester honnêtement | CC BY 4.0 |
-| [Open-Meteo, prévision](https://open-meteo.com/en/docs) | Les prochains jours | Prévision en direct | CC BY 4.0 |
+| [Hydro-Québec, historique de la demande](https://donnees.hydroquebec.com/explore/dataset/historique-demande-electricite-quebec/) | Demande moyenne par heure, 2019 à 2025 | Apprendre et tester | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr) |
+| [Hydro-Québec, demande récente](https://donnees.hydroquebec.com/explore/dataset/demande-electricite-quebec/) | Demande aux 15 minutes, environ deux jours | Remplir le journal | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.fr) |
+| [Open-Meteo, météo observée](https://open-meteo.com/en/docs/historical-weather-api) | Température par heure | Apprendre | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) |
+| [Open-Meteo, anciennes prévisions](https://open-meteo.com/en/docs/previous-runs-api) | Ce que la météo annonçait 2 et 3 jours avant | Tester honnêtement | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) |
+| [Open-Meteo, prévision](https://open-meteo.com/en/docs) | Les prochains jours | Prévision en direct | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) |
 
 Les données d'Hydro-Québec sont réservées à un usage **non commercial**. Elles ont été transformées : résumées en un maximum par jour.
 

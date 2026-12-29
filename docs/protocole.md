@@ -1,6 +1,6 @@
 # Protocole de test
 
-Écrit et enregistré **avant** d'avoir vu le moindre résultat.
+Écrit **avant** de lire les résultats. Un premier essai, lancé plus tôt, a été arrêté sans être lu. Les dates du dépôt ne suffisent pas à le prouver : la vraie preuve sera le journal public de cet hiver.
 
 ## Ce qu'on prévoit
 
