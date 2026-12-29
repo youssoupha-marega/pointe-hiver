@@ -36,7 +36,9 @@ def meteo_par_jour(villes: list[dict], variable: str = "temperature_2m") -> pd.D
     series = []
     for ville in villes:
         h = ville["hourly"]
-        series.append(pd.Series(h[variable], index=pd.to_datetime(h["time"], utc=True), dtype=float))
+        series.append(
+            pd.Series(h[variable], index=pd.to_datetime(h["time"], utc=True), dtype=float)
+        )
     heures = pd.concat(series, axis=1)
     heures = (heures * POIDS).sum(axis=1, skipna=False).dropna().tz_convert(FUSEAU)
     groupes = heures.groupby(heures.index.tz_localize(None).normalize())

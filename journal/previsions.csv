@@ -1,0 +1,5 @@
+emise_le,date,horizon,temperature,methode,max_mw,bas_mw,haut_mw,niveau
+2026-12-29T19:58Z,2026-12-30,1,-4.0,degres_jours_et_jour,29107,28209,31720,faible
+2026-12-29T19:58Z,2026-12-30,1,-4.0,ridge,30038,28309,31788,faible
+2026-12-29T19:58Z,2026-12-31,2,-6.5,degres_jours_et_jour,30368,29453,33098,faible
+2026-12-29T19:58Z,2026-12-31,2,-6.5,ridge,31576,29767,33319,faible

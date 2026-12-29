@@ -95,7 +95,11 @@ def gain(p: pd.DataFrame, nom: str, tirages: int = 5000) -> dict:
     choix = np.random.default_rng(0).integers(len(sommes), size=(tirages, len(sommes)))
     r, m = sommes[choix].sum(axis=1).T
     bas, haut = np.percentile(1 - m / r, [2.5, 97.5])
-    return {"gain": round(1 - modele.sum() / reference.sum(), 4), "bas": round(bas, 4), "haut": round(haut, 4)}
+    return {
+        "gain": round(1 - modele.sum() / reference.sum(), 4),
+        "bas": round(bas, 4),
+        "haut": round(haut, 4),
+    }
 
 
 def evaluer(p: pd.DataFrame) -> dict:
@@ -104,7 +108,9 @@ def evaluer(p: pd.DataFrame) -> dict:
     for nom in METHODES:
         for horizon in (1, 2):
             q = p[p["horizon"] == horizon]
-            bilan["tableau"].append({"methode": nom, "horizon": horizon, "hiver": "tous"} | mesures(q, nom))
+            bilan["tableau"].append(
+                {"methode": nom, "horizon": horizon, "hiver": "tous"} | mesures(q, nom)
+            )
             for annee, r in q.groupby("hiver"):
                 bilan["tableau"].append(
                     {"methode": nom, "horizon": horizon, "hiver": int(annee)} | mesures(r, nom)
@@ -123,7 +129,9 @@ def evaluer(p: pd.DataFrame) -> dict:
             "accepte": bool(retenu),
         }
     acceptes = [n for n, c in bilan["comparaison"].items() if c["accepte"]]
-    bilan["methode"] = max(acceptes, key=lambda n: bilan["comparaison"][n]["gain"], default=REFERENCE)
+    bilan["methode"] = max(
+        acceptes, key=lambda n: bilan["comparaison"][n]["gain"], default=REFERENCE
+    )
     return bilan
 
 
@@ -137,5 +145,7 @@ if __name__ == "__main__":
     (RESULTATS / "evaluation.json").write_text(texte + "\n", encoding="utf-8")
     tableau = pd.DataFrame(bilan["tableau"])
     print(tableau[tableau["hiver"] == "tous"].to_string(index=False))
-    print(tableau[tableau["horizon"] == 1].pivot(index="methode", columns="hiver", values="erreur_mw"))
+    print(
+        tableau[tableau["horizon"] == 1].pivot(index="methode", columns="hiver", values="erreur_mw")
+    )
     print(json.dumps(bilan["comparaison"], indent=1), "\nméthode retenue :", bilan["methode"])

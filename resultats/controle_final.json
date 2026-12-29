@@ -1,0 +1,46 @@
+{
+ "degres_jours_et_jour": {
+  "1": {
+   "jours": 31,
+   "erreur_mw": 2135,
+   "erreur_jours_charges_mw": 2516,
+   "biais_mw": -2135,
+   "jours_eleves": 7,
+   "vus": 0,
+   "manques": 7,
+   "fausses_alertes": 0
+  },
+  "2": {
+   "jours": 31,
+   "erreur_mw": 2195,
+   "erreur_jours_charges_mw": 2669,
+   "biais_mw": -2195,
+   "jours_eleves": 7,
+   "vus": 0,
+   "manques": 7,
+   "fausses_alertes": 0
+  }
+ },
+ "ridge": {
+  "1": {
+   "jours": 31,
+   "erreur_mw": 1264,
+   "erreur_jours_charges_mw": 1549,
+   "biais_mw": -932,
+   "jours_eleves": 7,
+   "vus": 3,
+   "manques": 4,
+   "fausses_alertes": 0
+  },
+  "2": {
+   "jours": 31,
+   "erreur_mw": 1401,
+   "erreur_jours_charges_mw": 1752,
+   "biais_mw": -1020,
+   "jours_eleves": 7,
+   "vus": 1,
+   "manques": 6,
+   "fausses_alertes": 0
+  }
+ }
+}
