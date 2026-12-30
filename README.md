@@ -2,9 +2,9 @@
 
 **Fera-t-il assez froid pour faire grimper la demande d'électricité au Québec ?** Le site donne une prévision pour demain et après-demain, puis montre ses erreurs.
 
-**[Voir le site](https://pointe-hiver-a11dbf5c676f.herokuapp.com/)** · [Documentation](https://pointe-hiver-a11dbf5c676f.herokuapp.com/guide/) · [Essayer l'API](https://pointe-hiver-a11dbf5c676f.herokuapp.com/api/docs)
+**[Voir le site](https://pointe-hiver.youssouphamarega.com/)** · [Documentation](https://pointe-hiver.youssouphamarega.com/guide/) · [Essayer l'API](https://pointe-hiver.youssouphamarega.com/api/docs)
 
-[![Page d'accueil : la prévision pour demain et après-demain](docs/images/accueil.png)](https://pointe-hiver-a11dbf5c676f.herokuapp.com/)
+[![Page d'accueil : la prévision pour demain et après-demain](docs/images/accueil.png)](https://pointe-hiver.youssouphamarega.com/)
 
 La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
 

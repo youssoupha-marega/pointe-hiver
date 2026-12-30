@@ -14,7 +14,7 @@ Tout s'essaie dans le navigateur : [ouvrir l'API interactive](/api/docs).
 ```python
 import httpx
 
-jours = httpx.get("https://pointe-hiver-a11dbf5c676f.herokuapp.com/api/previsions").json()["jours"]
+jours = httpx.get("https://pointe-hiver.youssouphamarega.com/api/previsions").json()["jours"]
 for j in jours:
     print(j["date"], j["principale"]["niveau"], j["principale"]["max_mw"], "MW")
 ```
