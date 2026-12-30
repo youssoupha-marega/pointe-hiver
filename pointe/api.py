@@ -21,6 +21,7 @@ from pydantic import BaseModel, Field
 
 from pointe import journal
 from pointe.previsions import RESULTATS, chercher_meteo, modele, prevoir, simuler
+from pointe.protection import proteger
 from pointe.variables import FUSEAU
 
 RACINE = Path(__file__).parent.parent
@@ -158,6 +159,7 @@ app = FastAPI(
     lifespan=demarrer,
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+proteger(app)
 
 
 @app.get("/api/previsions", tags=["En direct"], summary="Demain et après-demain")
