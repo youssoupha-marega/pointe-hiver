@@ -11,3 +11,7 @@ emise_le,date,horizon,temperature,methode,max_mw,bas_mw,haut_mw,niveau
 2026-12-31T18:51Z,2027-01-01,1,-11.9,ridge,34089,32361,35840,moyen
 2026-12-31T18:51Z,2027-01-02,2,-9.1,degres_jours_et_jour,29922,29007,32652,faible
 2026-12-31T18:51Z,2027-01-02,2,-9.1,ridge,32145,30336,33889,faible
+2027-01-01T18:54Z,2027-01-02,1,-9.5,degres_jours_et_jour,30086,29188,32699,faible
+2027-01-01T18:54Z,2027-01-02,1,-9.5,ridge,31819,30091,33570,faible
+2027-01-01T18:54Z,2027-01-03,2,-9.1,degres_jours_et_jour,31575,30660,34305,faible
+2027-01-01T18:54Z,2027-01-03,2,-9.1,ridge,33253,31444,34996,moyen
